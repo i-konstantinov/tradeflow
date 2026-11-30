@@ -1,0 +1,20 @@
+@let c = connection();
+
+<!-- role="status" announces changes politely. The state changes rarely, so this is not noisy. -->
+<div class="connection" [attr.data-state]="c.state" role="status">
+  <span class="indicator" aria-hidden="true"></span>
+
+  @if (c.state === 'checking') {
+  <span class="label">Checking backend…</span>
+  } @else if (c.state === 'connected') {
+  <span class="label">Backend connected</span>
+  <span class="detail">{{ c.health.service }} v{{ c.health.version }}</span>
+  } @else {
+  <span class="label">Backend disconnected</span>
+  <span class="detail">{{ c.reason }}</span>
+  }
+
+  <button type="button" (click)="recheck()" [disabled]="c.state === 'checking'">
+    Check again
+  </button>
+</div>

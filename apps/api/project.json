@@ -1,0 +1,77 @@
+{
+  "name": "api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/api/src/tradeflow",
+  "tags": ["type:app", "scope:api", "lang:python"],
+  "namedInputs": {
+    "python": [
+      "{projectRoot}/src/**/*.py",
+      "{projectRoot}/src/**/py.typed",
+      "{projectRoot}/pyproject.toml",
+      "{projectRoot}/uv.lock",
+      "{projectRoot}/.python-version",
+      { "runtime": "uv --version" }
+    ],
+    "pythonTests": ["{projectRoot}/tests/**/*.py"]
+  },
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "cache": false,
+      "options": {
+        "cwd": "apps/api",
+        "command": "uv run uvicorn tradeflow.main:app --reload --host 127.0.0.1 --port 8000"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["python", "pythonTests"],
+      "options": {
+        "cwd": "apps/api",
+        "command": "uv run pytest"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["python", "pythonTests"],
+      "options": {
+        "cwd": "apps/api",
+        "commands": ["uv run ruff check .", "uv run ruff format --check ."],
+        "parallel": false
+      }
+    },
+    "format": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": "apps/api",
+        "commands": ["uv run ruff check --fix .", "uv run ruff format ."],
+        "parallel": false
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["python", "pythonTests"],
+      "options": {
+        "cwd": "apps/api",
+        "command": "uv run mypy"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["python"],
+      "outputs": ["{workspaceRoot}/dist/apps/api"],
+      "options": {
+        "cwd": "apps/api",
+        "commands": ["rm -rf ../../dist/apps/api", "uv build --out-dir ../../dist/apps/api"],
+        "parallel": false
+      }
+    }
+  }
+}

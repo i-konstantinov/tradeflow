@@ -1,0 +1,33 @@
+// Minimal Phase 1 styling. The real design system (PrimeNG + Tailwind) arrives in Phase 2.
+// Status is conveyed by the text label, not only by the indicator colour.
+.connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+
+  --indicator: #6b7280; // neutral grey while checking
+}
+
+.connection[data-state='connected'] {
+  --indicator: #16a34a; // green: healthy
+}
+
+.connection[data-state='disconnected'] {
+  --indicator: #dc2626; // red: error
+}
+
+.indicator {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--indicator);
+}
+
+.label {
+  font-weight: 600;
+}
+
+.detail {
+  color: #4b5563;
+}

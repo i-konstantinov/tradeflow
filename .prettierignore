@@ -1,0 +1,13 @@
+# Add files here to ignore them from prettier formatting
+/dist
+/coverage
+/.nx/cache
+/.nx/workspace-data
+package-lock.json
+.angular
+
+# Owner-authored source of truth: never reformat automatically.
+PROJECT_SPECIFICATION.md
+
+# Python is formatted by Ruff (npx nx format api).
+apps/api/

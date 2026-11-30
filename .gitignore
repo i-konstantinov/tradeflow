@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------
+# Tracked on purpose (do NOT ignore):
+#   PROJECT_SPECIFICATION.md, README.md, CLAUDE.md, AGENTS.md,
+#   PROGRESS.md, .env.example, apps/api/uv.lock, package-lock.json
+# ---------------------------------------------------------------
+
+# ---- Node / Angular / Nx ----
+node_modules/
+dist/
+tmp/
+out-tsc/
+coverage/
+.angular/
+.nx/cache/
+.nx/workspace-data/
+.nx/polygraph/
+.nx/self-healing/
+.nx/migrate-runs/
+npm-debug.log*
+.sass-cache/
+
+# ---- Playwright ----
+test-results/
+playwright-report/
+blob-report/
+__screenshots__/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+
+# ---- Secrets and local configuration ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Local AI-agent state (shared agent docs stay tracked) ----
+.claude/settings.local.json
+.claude/worktrees/
+
+# ---- Editors and OS ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db
